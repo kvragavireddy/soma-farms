@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Forum", Georgia, serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --color-ivory: #F8F4EF;
+  --color-sand: #F3E8DA;
+  --color-moss: #303C39;
+  --color-pine: #1C2422;
+  --color-canopy: #2C3B2D;
+  --color-sage: #BDC8C4;
+  --color-brass: #C9A961;
+  --color-ink: #121212;
+
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  --soma-ivory: #F8F4EF;
+  --soma-sand: #F3E8DA;
+  --soma-moss: #303C39;
+  --soma-pine: #1C2422;
+  --soma-canopy: #2C3B2D;
+  --soma-sage: #BDC8C4;
+  --soma-brass: #C9A961;
+  --soma-ink: #121212;
+  --soma-hairline: rgba(48, 60, 57, 0.14);
+  --soma-hairline-light: rgba(248, 244, 239, 0.16);
+  --soma-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  background-color: var(--soma-ivory);
+  color: var(--soma-moss);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+  font-weight: 300;
+  line-height: 1.55;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Casa Tori inspired rolling character hover effect */
+.soma-roll {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+  vertical-align: top;
+  line-height: 1.25;
+}
+
+.soma-roll__track {
+  display: inline-flex;
+}
+
+.soma-roll__char {
+  display: inline-block;
+  transition: transform 0.55s var(--soma-ease);
+  will-change: transform;
+}
+
+.soma-roll__clone {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: inline-flex;
+  pointer-events: none;
+}
+
+.soma-roll__clone .soma-roll__char {
+  transform: translateY(115%);
+}
+
+.group:hover .soma-roll__orig .soma-roll__char,
+a:hover > .soma-roll .soma-roll__orig .soma-roll__char,
+button:hover > .soma-roll .soma-roll__orig .soma-roll__char {
+  transform: translateY(-115%);
+}
+
+.group:hover .soma-roll__clone .soma-roll__char,
+a:hover > .soma-roll .soma-roll__clone .soma-roll__char,
+button:hover > .soma-roll .soma-roll__clone .soma-roll__char {
+  transform: translateY(0%);
+}
+
+/* Subtle architectural grain & vignette layer */
+.soma-grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.04;
+  background-image: radial-gradient(rgba(18, 18, 18, 0.35) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+  mix-blend-mode: multiply;
+}
+
+/* Luxury rotating seal cursor */
+@keyframes soma-seal-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.soma-seal-spin {
+  animation: soma-seal-spin 16s linear infinite;
+}
+
+/* Gentle Ken Burns film snippet motion */
+@keyframes soma-ken-burns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.08) translate3d(-1.2%, -0.8%, 0);
+  }
+}
+
+.soma-ken-burns {
+  animation: soma-ken-burns 14s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .soma-roll__char,
+  .soma-seal-spin,
+  .soma-ken-burns {
+    animation: none !important;
+    transition: none !important;
+  }
+}
